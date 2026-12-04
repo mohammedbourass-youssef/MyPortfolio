@@ -5,7 +5,7 @@ import { assetUrl } from '../lib/assets'
 import type { Lang, T } from '../lib/i18n'
 import SectionHeading from './SectionHeading'
 
-const issuerOrder = ['Flutter', 'Programming Advices', 'Oracle', 'MongoDB']
+const issuerOrder = ['Flutter', 'Programming Advices', 'Oracle', 'MongoDB', 'HackerRank']
 
 function CertificateCard({ certificate, lang, t }: { certificate: Certificate; lang: Lang; t: T }) {
   const [thumbFailed, setThumbFailed] = useState(false)
@@ -24,6 +24,7 @@ function CertificateCard({ certificate, lang, t }: { certificate: Certificate; l
       <div className="certificate-card-actions">
         <a className="button button-outline" href={url} target="_blank" rel="noopener noreferrer"><ExternalLink size={14} />{t.certificates.view}</a>
         <a className="button button-primary" href={url} download><Download size={14} />{t.certificates.download}</a>
+        {certificate.verifyUrl && <a className="button button-outline" href={certificate.verifyUrl} target="_blank" rel="noopener noreferrer"><ExternalLink size={14} />{t.certificates.verify}</a>}
       </div>
     </div>
   </article>

@@ -9,7 +9,7 @@ export type Certificate = {
   verifyUrl?: string
 }
 
-const certificate = (id: string, title: Certificate['title'], issuer: string, file: string): Certificate => ({ id, title, issuer, file, thumb: `certificates-thumbs/${id}.jpg` })
+const certificate = (id: string, title: Certificate['title'], issuer: string, file: string, verifyUrl?: string): Certificate => ({ id, title, issuer, file, thumb: `certificates-thumbs/${id}.jpg`, verifyUrl })
 
 export const certificates: Certificate[] = [
   certificate('flutter-mvvm-bloc', { en: 'MVVM and BLoC', fr: 'MVVM et BLoC', ar: 'MVVM وBLoC' }, 'Flutter', 'Certifecates/Flutter/MVVM and Bloc.pdf'),
@@ -31,5 +31,6 @@ export const certificates: Certificate[] = [
   certificate('c-programming-level-2', { en: 'C Programming — Level 2', fr: 'Programmation en C — Niveau 2', ar: 'البرمجة بلغة C — المستوى 2' }, 'Programming Advices', 'Certifecates/Programming Advices/certificate-of-completion-for-20-c-programming-level-2.pdf'),
   certificate('database-level-2', { en: 'Database Level 2 — Concepts and T-SQL', fr: 'Bases de données niveau 2 — Concepts et T-SQL', ar: 'قواعد البيانات المستوى 2 — المفاهيم وT-SQL' }, 'Programming Advices', 'Certifecates/Programming Advices/certificate-of-completion-for-21-database-level2-concepts-t-sql.pdf'),
   certificate('restful-api', { en: 'Introduction to RESTful API', fr: 'Introduction aux API RESTful', ar: 'مقدمة إلى RESTful API' }, 'Programming Advices', 'Certifecates/Programming Advices/certificate-of-completion-for-introduction-to-restful-api.pdf'),
-  certificate('solid-principles', { en: 'SOLID Principles', fr: 'Principes SOLID', ar: 'مبادئ SOLID' }, 'Programming Advices', 'Certifecates/Programming Advices/certificate-of-completion-for-solid-principles.pdf')
+  certificate('solid-principles', { en: 'SOLID Principles', fr: 'Principes SOLID', ar: 'مبادئ SOLID' }, 'Programming Advices', 'Certifecates/Programming Advices/certificate-of-completion-for-solid-principles.pdf'),
+  certificate('hackerrank-software-engineer', { en: 'Software Engineer', fr: 'Ingénieur logiciel', ar: 'مهندس برمجيات' }, 'HackerRank', 'Certifecates/HackerRank/software_engineer certificate.pdf', 'https://www.hackerrank.com/certificates/ee0849909f3b')
 ]
