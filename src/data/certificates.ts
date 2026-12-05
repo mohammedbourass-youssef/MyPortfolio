@@ -33,5 +33,6 @@ export const certificates: Certificate[] = [
   certificate('restful-api', { en: 'Introduction to RESTful API', fr: 'Introduction aux API RESTful', ar: 'مقدمة إلى RESTful API' }, 'Programming Advices', 'Certifecates/Programming Advices/certificate-of-completion-for-introduction-to-restful-api.pdf'),
   certificate('solid-principles', { en: 'SOLID Principles', fr: 'Principes SOLID', ar: 'مبادئ SOLID' }, 'Programming Advices', 'Certifecates/Programming Advices/certificate-of-completion-for-solid-principles.pdf'),
   certificate('hackerrank-software-engineer', { en: 'Software Engineer', fr: 'Ingénieur logiciel', ar: 'مهندس برمجيات' }, 'HackerRank', 'Certifecates/HackerRank/software_engineer certificate.pdf', 'https://www.hackerrank.com/certificates/ee0849909f3b'),
-  certificate('hackerrank-sql-advanced', { en: 'SQL (Advanced)', fr: 'SQL (Avancé)', ar: 'SQL (متقدم)' }, 'HackerRank', 'Certifecates/HackerRank/sql_advanced certificate.pdf', 'https://www.hackerrank.com/certificates/3ad5937ce121')
+  certificate('hackerrank-sql-advanced', { en: 'SQL (Advanced)', fr: 'SQL (Avancé)', ar: 'SQL (متقدم)' }, 'HackerRank', 'Certifecates/HackerRank/sql_advanced certificate.pdf', 'https://www.hackerrank.com/certificates/3ad5937ce121'),
+  certificate('hackerrank-c-sharp-basic', { en: 'C# (Basic)', fr: 'C# (Basique)', ar: 'C# (أساسي)' }, 'HackerRank', 'Certifecates/HackerRank/c_sharp_basic certificate.pdf', 'https://www.hackerrank.com/certificates/060d1dcb27dd')
 ]
