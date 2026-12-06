@@ -14,6 +14,7 @@ import NotesSection from './components/NotesSection'
 import CommandPalette from './components/CommandPalette'
 const ChatWidget = lazy(() => import('./components/ChatWidget'))
 const ProjectsSection = lazy(() => import('./components/ProjectsSection'))
+const CompetitionsSection = lazy(() => import('./components/CompetitionsSection'))
 const CertificatesSection = lazy(() => import('./components/CertificatesSection'))
 const QuoteSection = lazy(() => import('./components/QuoteSection'))
 const GithubActivitySection = lazy(() => import('./components/github/LazyGithubActivitySection'))
@@ -91,9 +92,9 @@ export default function App() {
 
   useEffect(() => { const handleKey = (event: KeyboardEvent) => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setCommandOpen(open => !open) } }; window.addEventListener('keydown', handleKey); return () => window.removeEventListener('keydown', handleKey) }, [])
 
-  const anchors = { about: 'about', services: 'services', skills: 'skills', projects: 'projects', journey: 'journey', certificates: 'certificates', github: 'github', experience: 'experience', contact: 'contact' }
+const anchors = { about: 'about', services: 'services', skills: 'skills', projects: 'projects', competitions: 'competitions', journey: 'journey', certificates: 'certificates', github: 'github', experience: 'experience', contact: 'contact' }
 
-  const nav: (keyof typeof anchors)[] = ['about','services','skills','projects','journey','certificates','github','experience','contact']
+const nav: (keyof typeof anchors)[] = ['about','services','skills','projects','competitions','journey','certificates','github','experience','contact']
 
   const copyEmail = async () => { try { await navigator.clipboard.writeText(profile.email); setToast('Copied!') } catch { window.location.href = emailHref(lang) } }
 
@@ -128,6 +129,8 @@ export default function App() {
       <section id="skills" className="section-wrap section-block"><SectionHeading eyebrow={`[ SEC_03 // ${t.sections.skills} ]`} title={t.skills.title} subtitle={t.skills.subtitle}/><div className="skills-grid">{skills.map((group,index)=>{const Icon=icons[group.icon]||Code2;return <article className="skill-card" key={group.title}><div className="skill-card-head"><span className="skill-icon"><Icon size={20}/></span><span className="mono-index">0{index+1}</span></div><h3>{t.skills.groupTitles[index]}</h3><div className="chip-list">{group.items.map(item=><span className="chip" key={item}>{item}</span>)}</div></article>})}</div></section>
 
       <section id="projects" className="section-wrap section-block"><Suspense fallback={<SectionFallback t={t}/>}><ProjectsSection lang={lang} t={t}/></Suspense></section>
+
+      <section id="competitions" className="section-wrap section-block"><Suspense fallback={<SectionFallback t={t}/>}><CompetitionsSection lang={lang} t={t}/></Suspense></section>
 
       <CaseStudiesSection lang={lang} t={t}/>
 

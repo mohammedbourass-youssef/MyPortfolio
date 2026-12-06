@@ -50,3 +50,32 @@ html[dir=rtl] .timeline-track{left:50%}html[dir=rtl] .timeline-item{padding:0 0 
 .github-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.github-static-note{margin:0 0 12px;color:var(--soft);font:400 10px/1.5 'JetBrains Mono',Cairo,monospace}.github-profile{flex-wrap:wrap}.github-profile>div{min-width:0}.github-repo-card strong{overflow-wrap:anywhere}.github-repo-static{cursor:default}.github-repo-static:hover{transform:none;border-color:var(--line);box-shadow:none}.github-error button:disabled{opacity:.55;cursor:wait}
 .command-backdrop{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-start;justify-content:center;padding:12vh 20px 20px;background:rgba(5,7,14,.78);backdrop-filter:blur(7px)}.command-dialog{width:min(620px,100%);max-height:76vh;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--accent);background:var(--surface);box-shadow:var(--shadow)}.command-input-row{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);color:var(--accent)}.command-input-row input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:400 14px/1.5 Inter,Cairo,sans-serif}.command-input-row input::placeholder{color:var(--soft)}.command-results{overflow:auto;padding:8px}.command-group{margin-bottom:8px}.command-group-label{display:block;padding:8px 12px 5px;color:var(--soft);font:500 9px/1.5 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}.command-item{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid transparent;background:transparent;color:var(--text);font:400 12px/1.5 Inter,Cairo,sans-serif;text-align:start;cursor:pointer}.command-item[aria-selected=true]{border-color:var(--accent);background:var(--glow);color:var(--text)}.command-item svg{flex:none;color:var(--accent)}.command-empty{padding:18px 12px;color:var(--soft);font:400 12px/1.5 Inter,Cairo,sans-serif}
 @media(max-width:520px){.command-backdrop{padding:8vh 12px 12px}.command-dialog{max-height:84vh}.command-trigger{display:none}}
+
+/* Competitions */
+.competitions-list{display:grid;gap:16px}
+.competition-card{border:1px solid var(--line);background:var(--surface);padding:18px;display:grid;gap:16px;position:relative;overflow:hidden}
+.competition-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at top right,var(--glow),transparent 55%);pointer-events:none}
+.competition-head,.competition-gallery,.competition-photos,.competition-certificates,.competition-meta{position:relative;z-index:1}
+.competition-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.competition-badge{display:inline-flex;align-items:center;gap:7px;color:var(--accent);font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.competition-head h3{margin:0;font:700 24px/1.1 'Arial Narrow','Helvetica Neue',Arial,Cairo,sans-serif;text-transform:uppercase}
+.competition-meta{display:flex;flex-wrap:wrap;gap:10px 16px;color:var(--muted);font:500 10px 'JetBrains Mono',Cairo,monospace;letter-spacing:.04em}
+.competition-meta span{display:inline-flex;align-items:center;gap:7px}
+.competition-description{position:relative;z-index:1;margin:0;max-width:920px;color:var(--muted);font:400 13px/1.8 Inter,Cairo,sans-serif}
+.competition-gallery{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.competition-block{display:grid;gap:10px;align-content:start}
+.competition-label{color:var(--soft);font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.competition-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.competition-photo,.competition-certificate-image{padding:0;border:1px solid var(--line);background:var(--bg);cursor:pointer;overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.competition-photo:hover,.competition-certificate-image:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 20px 45px -32px var(--accent)}
+.competition-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center}
+.competition-certificates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.competition-certificate{margin:0;display:grid;gap:8px}
+.competition-certificate-image img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:color-mix(in srgb,var(--bg) 88%,#000);padding:10px}
+.competition-certificate figcaption{color:var(--muted);font:400 11px/1.6 Inter,Cairo,sans-serif}
+.lightbox-backdrop{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(5,7,14,.84);backdrop-filter:blur(7px)}
+.lightbox-dialog{width:min(1100px,100%);max-height:92vh;display:grid;gap:10px}
+.lightbox-close{justify-self:end}
+.lightbox-dialog img{display:block;width:100%;max-height:calc(92vh - 52px);object-fit:contain;border:1px solid var(--line);background:#0b0e15}
+@media(max-width:980px){.competition-gallery{grid-template-columns:1fr}}
+@media(max-width:720px){.competition-card{padding:14px}.competition-head h3{font-size:20px}.competition-photos,.competition-certificates{grid-template-columns:1fr}.competition-photo img,.competition-certificate-image img{aspect-ratio:4/3}.lightbox-backdrop{padding:12px}}
